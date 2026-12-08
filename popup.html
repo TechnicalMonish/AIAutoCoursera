@@ -1,802 +1,1125 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Auto Coursera</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#0d1b3d">
+    <title>Auto Coursera v6.9 — Technical Monish</title>
     <style>
+        @font-face {
+            font-family: "Barlow Condensed";
+            src: url("assets/fonts/barlow-condensed-400.woff2") format("woff2");
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Barlow Condensed";
+            src: url("assets/fonts/barlow-condensed-500.woff2") format("woff2");
+            font-style: normal;
+            font-weight: 500;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Barlow Condensed";
+            src: url("assets/fonts/barlow-condensed-700.woff2") format("woff2");
+            font-style: normal;
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Barlow Condensed";
+            src: url("assets/fonts/barlow-condensed-900.woff2") format("woff2");
+            font-style: normal;
+            font-weight: 900;
+            font-display: swap;
+        }
+
         :root {
-            --bg-gradient: linear-gradient(180deg, #edf2f7 0%, #f8fafc 40%, #f1f5f9 100%);
-            --card-bg: #ffffff;
-            --border-card: #e2e8f0;
-            --border-card-hover: #cbd5e1;
-            --text-heading: #0f172a;
-            --text-body: #334155;
-            --text-muted: #475569;
-            --text-subtle: #64748b;
-
-            /* Vibrant Brand Accents */
-            --primary-orange: #ea580c;
-            --primary-red: #dc2626;
-            --gradient-skip: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
-            --gradient-skip-hover: linear-gradient(135deg, #fb923c 0%, #b91c1c 100%);
-            --skip-shadow: 0 4px 14px -1px rgba(220, 38, 38, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-
-            --primary-indigo: #4f46e5;
-            --primary-violet: #6366f1;
-            --gradient-quiz: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
-            --gradient-quiz-hover: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
-            --quiz-shadow: 0 4px 14px -1px rgba(79, 70, 229, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-
-            --success-green: #10b981;
-            --amber-bg: #fffbeb;
-            --amber-border: #fde68a;
-            --amber-accent: #d97706;
-            --amber-text: #78350f;
-
-            --radius-lg: 12px;
-            --radius-md: 9px;
-            --radius-sm: 7px;
+            color-scheme: light;
+            --navy: #0d1b3d;
+            --navy-deep: #071127;
+            --red: #d7262d;
+            --red-dark: #a91820;
+            --stock: #f4f2ec;
+            --paper: #fffefa;
+            --paper-muted: #e8e5dc;
+            --ink: #111a2d;
+            --ink-muted: #475064;
+            --carbon: #593146;
+            --carbon-paper: #f3e8ec;
+            --red-on-dark: #ff767a;
+            --green: #1f6f50;
+            --amber: #a45f00;
+            --focus: #f7bd24;
+            --danger: #a91820;
+            --rule: rgba(13, 27, 61, 0.3);
+            --soft-shadow: 0 10px 28px rgba(5, 14, 34, 0.24);
         }
 
         * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+        }
+
+        html {
+            width: 390px;
+            min-width: 320px;
+            background: var(--navy);
         }
 
         body {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            width: 340px;
-            background: var(--bg-gradient);
-            color: var(--text-body);
+            width: 390px;
+            min-width: 320px;
+            max-width: 100vw;
             margin: 0;
-            padding: 16px;
-            font-size: 13px;
-            line-height: 1.45;
+            overflow-x: hidden;
+            background: var(--navy);
+            color: var(--ink);
+            font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+            font-size: 16px;
+            line-height: 1.35;
             -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
         }
 
-        .container {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+        button,
+        input,
+        select {
+            font: inherit;
         }
 
-        /* Bold Header */
-        header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: #ffffff;
-            padding: 11px 14px;
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border-card);
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px -2px rgba(99, 102, 241, 0.08);
+        button,
+        a,
+        select,
+        input,
+        label {
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .brand-header {
-            display: flex;
-            align-items: center;
-            gap: 11px;
+        button:focus-visible,
+        a:focus-visible,
+        select:focus-visible,
+        input:focus-visible,
+        label:has(input:focus-visible) {
+            outline: 3px solid var(--focus);
+            outline-offset: 3px;
         }
 
-        .brand-icon {
-            width: 36px;
-            height: 36px;
-            background: linear-gradient(135deg, #4f46e5 0%, #dc2626 100%);
+        ::selection {
+            background: var(--red);
             color: #ffffff;
-            border-radius: 9px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 3px 10px rgba(79, 70, 229, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-            flex-shrink: 0;
         }
 
-        .brand-icon svg {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
-            filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.15));
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--navy-deep);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--red);
+            border: 3px solid var(--navy-deep);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .wallet-shell {
+            position: relative;
+            min-height: 100vh;
+            padding: 10px;
+            background-color: var(--navy);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7'%3E%3Ccircle cx='1' cy='1' r='.8' fill='%23ffffff' fill-opacity='.16'/%3E%3C/svg%3E");
+            background-size: 7px 7px;
+        }
+
+        .wallet-header {
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--navy-deep);
+            background: var(--stock);
+            box-shadow: var(--soft-shadow);
+        }
+
+        .brand-row {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 12px 10px;
+        }
+
+        .brand-emblem {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            color: var(--navy);
+            border: 2px solid currentColor;
+            border-radius: 50%;
+            background: var(--paper);
+        }
+
+        .brand-emblem svg {
+            width: 31px;
+            height: 31px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: square;
+            stroke-linejoin: miter;
+        }
+
+        .brand-title-area {
+            min-width: 0;
         }
 
         .brand-title-area h1 {
-            font-size: 1.1rem;
-            font-weight: 800;
-            color: var(--text-heading);
-            letter-spacing: -0.025em;
             display: flex;
-            align-items: center;
-            gap: 6px;
-            line-height: 1.2;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0 5px;
+            margin: 0;
+            color: var(--navy);
+            font-size: 30px;
+            font-weight: 900;
+            line-height: 0.86;
+            letter-spacing: -0.025em;
+            text-transform: uppercase;
         }
 
-        .version-badge {
-            font-size: 10px;
-            font-weight: 800;
-            background: #eef2ff;
-            color: #4338ca;
-            padding: 2px 7px;
-            border-radius: 999px;
-            border: 1.5px solid #c7d2fe;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-            box-shadow: 0 1px 2px rgba(67, 56, 202, 0.08);
+        .brand-title-area h1 span {
+            color: var(--red);
         }
 
         .brand-title-area p {
-            font-size: 11.5px;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-top: 1px;
+            margin: 6px 0 0;
+            color: var(--ink-muted);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+        }
+
+        .issue-meta {
+            display: grid;
+            justify-items: end;
+            gap: 2px;
+            min-width: 96px;
+            padding-left: 9px;
+            border-left: 1px solid var(--rule);
+            text-align: right;
+        }
+
+        .version-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 47px;
+            padding: 3px 7px;
+            color: #ffffff;
+            background: var(--red);
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            line-height: 1;
+        }
+
+        .issue-meta span:not(.version-badge) {
+            color: var(--ink-muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .issue-meta strong {
+            max-width: 102px;
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 0.045em;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        .route-strip {
+            display: grid;
+            grid-template-columns: auto minmax(70px, 1fr) auto;
+            align-items: center;
+            gap: 9px;
+            min-height: 27px;
+            padding: 5px 11px;
+            color: #ffffff;
+            background: var(--navy);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        .route-line {
+            position: relative;
+            height: 0;
+            overflow: visible;
+            border-top: 1px dashed rgba(255, 255, 255, 0.7);
+        }
+
+        .route-line::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 8px;
+            height: 8px;
+            background: var(--red);
+            transform: translate(-50%, -50%) rotate(45deg);
+            animation: issue-route 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+        }
+
+        @keyframes issue-route {
+            from {
+                left: 0;
+                filter: blur(1px);
+            }
+            to {
+                left: 100%;
+                filter: blur(0);
+            }
         }
 
         @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
 
-        /* Bold Cards Layout */
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-card);
-            border-radius: var(--radius-lg);
-            padding: 14px;
+        @keyframes stamp-in {
+            0% {
+                transform: scale(1.5) rotate(-5deg);
+                opacity: 0;
+                filter: blur(2px);
+            }
+            70% {
+                transform: scale(0.96) rotate(1deg);
+                opacity: 1;
+                filter: blur(0);
+            }
+            100% {
+                transform: scale(1) rotate(0);
+                opacity: 1;
+            }
+        }
+
+        .coupon-stack {
+            display: grid;
+            gap: 9px;
+            padding-top: 9px;
+        }
+
+        .ticket {
+            position: relative;
+            padding: 12px;
+            border: 2px solid var(--navy-deep);
+            background: var(--paper);
+            box-shadow: 0 7px 18px rgba(4, 13, 32, 0.19);
+        }
+
+        .ticket::before,
+        .ticket::after {
+            content: "";
+            position: absolute;
+            z-index: 2;
+            top: 48%;
+            width: 10px;
+            height: 18px;
+            background: var(--navy);
+        }
+
+        .ticket::before {
+            left: -2px;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .ticket::after {
+            right: -2px;
+            border-radius: 12px 0 0 12px;
+        }
+
+        .ticket-head {
             display: flex;
-            flex-direction: column;
-            gap: 11px;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .card:hover {
-            border-color: var(--border-card-hover);
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), 0 8px 18px -4px rgba(15, 23, 42, 0.08);
-        }
-
-        .card-header {
-            display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--rule);
         }
 
-        .card-title {
-            font-size: 11.5px;
-            font-weight: 800;
+        .ticket-head h2 {
+            margin: 0;
+            color: var(--navy);
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 0.035em;
+            line-height: 0.95;
             text-transform: uppercase;
-            letter-spacing: 0.07em;
-            color: #1e293b;
-            display: flex;
-            align-items: center;
-            gap: 7px;
         }
 
-        .card-title svg {
-            width: 14px;
-            height: 14px;
-            fill: var(--primary-indigo);
-            filter: drop-shadow(0 1px 2px rgba(79, 70, 229, 0.2));
+        .ticket-head h2::before {
+            content: "///";
+            margin-right: 7px;
+            color: var(--red);
+            letter-spacing: -0.13em;
+        }
+
+        .coupon-code {
+            flex-shrink: 0;
+            color: var(--ink-muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            line-height: 1.3;
+            text-align: right;
+            text-transform: uppercase;
+        }
+
+        .ticket-body {
+            display: grid;
+            gap: 9px;
+            padding-top: 9px;
         }
 
         .item-description {
+            margin: 0;
+            max-width: 52ch;
+            color: var(--ink-muted);
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .action-button {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            min-height: 45px;
+            padding: 10px 13px;
+            border: 2px solid var(--red-dark);
+            clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+            color: #ffffff;
+            background: var(--red);
+            box-shadow: 0 5px 12px rgba(5, 14, 34, 0.24);
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: 0.075em;
+            text-align: left;
+            text-transform: uppercase;
+            transition: transform 160ms ease-out, background-color 160ms ease-out, box-shadow 160ms ease-out;
+        }
+
+        .action-button:hover {
+            background: var(--red-dark);
+            box-shadow: 0 8px 17px rgba(5, 14, 34, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .action-button:active {
+            box-shadow: 0 2px 5px rgba(5, 14, 34, 0.26);
+            transform: translateY(2px);
+        }
+
+        .action-button:disabled {
+            cursor: wait;
+            opacity: 0.72;
+            transform: none;
+        }
+
+        .action-button svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: square;
+            stroke-linejoin: miter;
+        }
+
+        .ticket-quiz .action-button {
+            border-color: var(--navy-deep);
+            background: var(--navy);
+        }
+
+        .ticket-quiz .action-button:hover {
+            background: var(--navy-deep);
+        }
+
+        .notice-box {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 7px;
+            align-items: start;
+            padding: 7px 0 0;
+            border-top: 1px dashed var(--rule);
+            color: #684000;
             font-size: 12px;
             font-weight: 500;
-            color: var(--text-muted);
-            line-height: 1.45;
-        }
-
-        /* Bold Tactile Buttons */
-        .btn {
-            width: 100%;
-            border: none;
-            border-radius: var(--radius-md);
-            padding: 10.5px 16px;
-            font-family: inherit;
-            font-size: 13.5px;
-            font-weight: 800;
-            letter-spacing: 0.015em;
-            color: #ffffff;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
-            user-select: none;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
-        }
-
-        .btn:active {
-            transform: scale(0.985) translateY(1px);
-        }
-
-        .btn:disabled {
-            opacity: 0.75;
-            cursor: not-allowed;
-            transform: none !important;
-            box-shadow: none !important;
-        }
-
-        .btn svg {
-            width: 16px;
-            height: 16px;
-            fill: currentColor;
-            flex-shrink: 0;
-            filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.15));
-        }
-
-        /* Skip Button (Bold Punchy Sunset) */
-        .btn-skip {
-            background: var(--gradient-skip);
-            box-shadow: var(--skip-shadow);
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .btn-skip:hover {
-            background: var(--gradient-skip-hover);
-            box-shadow: 0 6px 20px -1px rgba(220, 38, 38, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-            transform: translateY(-1.5px);
-        }
-
-        .btn-skip:active {
-            box-shadow: 0 2px 8px rgba(220, 38, 38, 0.4);
-        }
-
-        /* Solve Button (Bold Electric Indigo) */
-        .btn-solve {
-            background: var(--gradient-quiz);
-            box-shadow: var(--quiz-shadow);
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .btn-solve:hover {
-            background: var(--gradient-quiz-hover);
-            box-shadow: 0 6px 20px -1px rgba(79, 70, 229, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-            transform: translateY(-1.5px);
-        }
-
-        .btn-solve:active {
-            box-shadow: 0 2px 8px rgba(79, 70, 229, 0.4);
-        }
-
-        /* Bold Notice Box */
-        .notice-box {
-            background-color: var(--amber-bg);
-            border: 1px solid var(--amber-border);
-            border-left: 3.5px solid var(--amber-accent);
-            border-radius: var(--radius-sm);
-            padding: 9px 11px;
-            font-size: 11.5px;
-            color: var(--amber-text);
-            line-height: 1.45;
-            display: flex;
-            align-items: flex-start;
-            gap: 7px;
-            box-shadow: 0 1px 3px rgba(217, 119, 6, 0.08);
-        }
-
-        .notice-box strong {
-            font-weight: 800;
-            color: #92400e;
+            line-height: 1.3;
         }
 
         .notice-box svg {
-            width: 14px;
-            height: 14px;
-            fill: var(--amber-accent);
-            flex-shrink: 0;
-            margin-top: 2px;
+            width: 15px;
+            height: 15px;
+            fill: none;
+            stroke: var(--amber);
+            stroke-width: 1.9;
+            stroke-linecap: square;
         }
 
-        /* Bold Toggle Row */
+        .notice-box strong {
+            color: #4f3000;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
         .toggle-row {
-            display: flex;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
             align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            background: #f8fafc;
-            border: 1.5px solid var(--border-card);
-            border-radius: var(--radius-md);
-            padding: 10px 12px;
+            gap: 12px;
+            min-height: 55px;
+            padding: 8px 10px;
+            border: 1px dashed var(--navy);
+            color: var(--navy);
+            background-color: var(--stock);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M-2 2 2-2M0 10 10 0M8 12 12 8' stroke='%230d1b3d' stroke-opacity='.055' stroke-width='1'/%3E%3C/svg%3E");
             cursor: pointer;
-            transition: all 0.18s ease;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-        }
-
-        .toggle-row:hover {
-            background: #f1f5f9;
-            border-color: var(--border-card-hover);
         }
 
         .toggle-texts {
-            display: flex;
-            flex-direction: column;
+            display: grid;
             gap: 2px;
         }
 
         .toggle-title {
-            font-weight: 800;
-            font-size: 13px;
-            color: var(--text-heading);
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             gap: 7px;
-        }
-
-        .badge-pill {
-            font-size: 10px;
-            font-weight: 800;
-            background: #e2e8f0;
-            color: #475569;
-            padding: 1.5px 7px;
-            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
-            border: 1px solid #cbd5e1;
-            transition: all 0.2s ease;
-        }
-
-        .badge-pill.active {
-            background: #dcfce7;
-            color: #15803d;
-            border-color: #86efac;
-            box-shadow: 0 1px 3px rgba(21, 128, 61, 0.2);
         }
 
         .toggle-desc {
-            font-size: 11.5px;
+            color: var(--ink-muted);
+            font-size: 12px;
             font-weight: 500;
-            color: var(--text-muted);
             line-height: 1.35;
         }
 
-        /* Bold Switch */
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            min-width: 40px;
+            justify-content: center;
+            padding: 2px 7px;
+            border: 1px solid var(--ink-muted);
+            color: var(--ink-muted);
+            background: var(--paper);
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            transform: rotate(-2deg);
+            transition: color 160ms ease-out, border-color 160ms ease-out, background-color 160ms ease-out;
+        }
+
+        .badge-pill.active {
+            border-color: var(--green);
+            color: #ffffff;
+            background: var(--green);
+            animation: stamp-in 260ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
         .toggle-switch {
             position: relative;
-            display: inline-block;
-            width: 44px;
-            height: 24px;
+            display: block;
+            width: 48px;
+            height: 26px;
             flex-shrink: 0;
         }
 
         .toggle-switch input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
             opacity: 0;
-            width: 0;
-            height: 0;
         }
 
         .slider {
             position: absolute;
-            cursor: pointer;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: #cbd5e1;
-            transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            border-radius: 24px;
-            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+            inset: 0;
+            border: 2px solid var(--navy);
+            border-radius: 26px;
+            background: var(--paper-muted);
+            transition: background-color 180ms ease-out;
         }
 
-        .slider:before {
-            position: absolute;
+        .slider::before {
             content: "";
-            height: 18px;
-            width: 18px;
+            position: absolute;
+            top: 3px;
             left: 3px;
-            bottom: 3px;
-            background-color: #ffffff;
-            transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 16px;
+            height: 16px;
             border-radius: 50%;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+            background: var(--navy);
+            transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease-out;
         }
 
         input:checked + .slider {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            box-shadow: 0 2px 6px rgba(16, 185, 129, 0.35);
+            background: var(--red);
         }
 
-        input:checked + .slider:before {
-            transform: translateX(20px);
+        input:checked + .slider::before {
+            background: #ffffff;
+            transform: translateX(22px);
         }
 
-        /* Bold Form Fields */
+        .issuer-line {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 8px;
+            padding-top: 7px;
+            border-top: 1px dashed var(--rule);
+            color: var(--ink-muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .issuer-line strong {
+            overflow: hidden;
+            color: var(--navy);
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.09em;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .ticket-config {
+            border-color: var(--carbon);
+            background-color: var(--carbon-paper);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5' viewBox='0 0 5 5'%3E%3Ccircle cx='.8' cy='.8' r='.65' fill='%23593146' fill-opacity='.10'/%3E%3C/svg%3E");
+            background-size: 5px 5px;
+        }
+
+        .ticket-config::before,
+        .ticket-config::after {
+            background: var(--navy);
+        }
+
+        .ticket-config .ticket-head {
+            border-color: rgba(89, 49, 70, 0.32);
+        }
+
+        .ticket-config .ticket-head h2,
+        .ticket-config .issuer-line strong {
+            color: var(--carbon);
+        }
+
+        .ticket-config .coupon-code {
+            color: var(--carbon);
+        }
+
+        .config-grid {
+            display: grid;
+            gap: 9px;
+        }
+
         .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
+            display: grid;
+            gap: 5px;
         }
 
         .form-label-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 12px;
         }
 
         .form-label {
-            font-weight: 800;
-            font-size: 12.5px;
-            color: var(--text-heading);
-            letter-spacing: -0.01em;
+            color: var(--carbon);
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
         }
 
         .form-link {
-            font-size: 12px;
+            color: var(--carbon);
+            font-size: 11px;
             font-weight: 700;
-            color: var(--primary-indigo);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 2px;
-            transition: color 0.15s ease;
+            letter-spacing: 0.06em;
+            text-underline-offset: 3px;
+            text-transform: uppercase;
         }
 
         .form-link:hover {
-            color: #3730a3;
-            text-decoration: underline;
+            color: var(--red-dark);
         }
 
-        .select-container {
+        .select-container,
+        .input-wrapper {
             position: relative;
+        }
+
+        .custom-select,
+        #key {
+            width: 100%;
+            min-height: 40px;
+            border: 1.5px solid var(--carbon);
+            border-radius: 0;
+            color: var(--navy);
+            background: rgba(255, 254, 250, 0.92);
+            box-shadow: 0 3px 9px rgba(52, 28, 96, 0.1);
+            outline: none;
         }
 
         .custom-select {
-            width: 100%;
-            padding: 9px 32px 9px 12px;
-            border: 1.5px solid #cbd5e1;
-            border-radius: var(--radius-sm);
-            font-family: inherit;
-            font-size: 12.5px;
-            font-weight: 700;
-            color: var(--text-heading);
-            background-color: #ffffff;
-            cursor: pointer;
-            outline: none;
+            padding: 8px 34px 8px 10px;
             appearance: none;
-            -webkit-appearance: none;
-            transition: all 0.18s ease;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.025em;
         }
 
-        .custom-select:hover {
-            border-color: #94a3b8;
-        }
-
-        .custom-select:focus {
-            border-color: var(--primary-indigo);
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
-        }
-
-        .select-container svg {
+        .select-container > svg {
             position: absolute;
-            right: 12px;
             top: 50%;
-            transform: translateY(-50%);
-            width: 13px;
-            height: 13px;
-            fill: #475569;
+            right: 11px;
+            width: 15px;
+            height: 15px;
+            fill: none;
+            stroke: var(--carbon);
+            stroke-width: 2;
             pointer-events: none;
+            transform: translateY(-50%);
         }
 
         .input-container {
-            display: flex;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
             gap: 7px;
         }
 
-        .input-wrapper {
-            position: relative;
-            flex-grow: 1;
-        }
-
         #key {
-            width: 100%;
-            padding: 9px 32px 9px 12px;
-            border: 1.5px solid #cbd5e1;
-            border-radius: var(--radius-sm);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 12.5px;
+            padding: 8px 36px 8px 10px;
+            font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+            font-size: 12px;
             font-weight: 600;
-            background-color: #ffffff;
-            color: var(--text-heading);
-            outline: none;
-            transition: all 0.18s ease;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
         }
 
         #key::placeholder {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-weight: 500;
-            color: var(--text-subtle);
-        }
-
-        #key:hover {
-            border-color: #94a3b8;
-        }
-
-        #key:focus {
-            border-color: var(--primary-indigo);
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+            color: #666172;
+            opacity: 1;
         }
 
         .toggle-key-btn {
             position: absolute;
-            right: 8px;
             top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            color: #64748b;
+            right: 7px;
+            display: grid;
+            place-items: center;
+            width: 27px;
+            height: 27px;
+            padding: 0;
+            border: 0;
+            color: var(--carbon);
+            background: transparent;
             cursor: pointer;
-            padding: 3px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 4px;
-            transition: color 0.15s ease;
+            transform: translateY(-50%);
         }
 
         .toggle-key-btn:hover {
-            color: var(--text-heading);
+            color: var(--red-dark);
         }
 
         .toggle-key-btn svg {
-            width: 15px;
-            height: 15px;
+            width: 17px;
+            height: 17px;
             fill: currentColor;
         }
 
         #save {
-            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            min-width: 68px;
+            padding: 8px 12px;
+            border: 1.5px solid var(--navy-deep);
+            clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
             color: #ffffff;
-            font-family: inherit;
-            font-weight: 800;
-            font-size: 12.5px;
-            letter-spacing: 0.02em;
-            padding: 9px 16px;
-            border: 1px solid #0f172a;
-            border-radius: var(--radius-sm);
+            background: var(--navy);
+            box-shadow: 0 4px 10px rgba(7, 17, 39, 0.2);
             cursor: pointer;
-            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
-            white-space: nowrap;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: transform 160ms ease-out, background-color 160ms ease-out, box-shadow 160ms ease-out;
         }
 
         #save:hover {
-            background: #0f172a;
-            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.3);
+            background: var(--navy-deep);
+            box-shadow: 0 7px 14px rgba(7, 17, 39, 0.25);
             transform: translateY(-1px);
         }
 
         #save:active {
-            transform: translateY(1px);
+            box-shadow: 0 2px 5px rgba(7, 17, 39, 0.2);
+            transform: translateY(2px);
+        }
+
+        #save:disabled {
+            cursor: wait;
+            opacity: 0.72;
+            transform: none;
         }
 
         #save.saved {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
-            border-color: #059669 !important;
-            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35) !important;
+            border-color: #3b202e;
+            background: var(--carbon);
+            animation: stamp-in 260ms cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .card-subtitle {
-            font-size: 11.5px;
-            font-weight: 600;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            gap: 4px;
+            min-height: 16px;
+            margin: 0;
+            color: #4f4a59;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.035em;
+            line-height: 1.35;
         }
 
         .card-subtitle.success {
-            color: #059669;
-            font-weight: 700;
+            color: #145a40;
         }
 
         .card-subtitle.error {
-            color: #dc2626;
-            font-weight: 700;
+            color: var(--danger);
         }
 
-        /* Bold Footer */
-        footer {
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-            padding-top: 2px;
+        .wallet-footer {
+            display: grid;
+            gap: 8px;
+            padding-top: 9px;
         }
 
         .docs-link {
-            display: flex;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
             align-items: center;
-            justify-content: center;
             gap: 8px;
-            font-size: 12.5px;
+            min-height: 38px;
+            padding: 7px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            color: #ffffff;
+            background: var(--navy-deep);
+            font-size: 12px;
             font-weight: 700;
-            color: #3730a3;
+            letter-spacing: 0.09em;
             text-decoration: none;
-            padding: 10px 14px;
-            background: #ffffff;
-            border: 1.5px solid #c7d2fe;
-            border-radius: var(--radius-md);
-            box-shadow: 0 1px 4px rgba(79, 70, 229, 0.08);
-            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+            transition: border-color 160ms ease-out, background-color 160ms ease-out;
         }
 
         .docs-link:hover {
-            background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
-            border-color: #818cf8;
-            color: #1e1b4b;
-            transform: translateY(-1.5px);
-            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.18);
+            border-color: #ffffff;
+            background: #132958;
         }
 
         .docs-link svg {
-            width: 15px;
-            height: 15px;
-            fill: currentColor;
-            flex-shrink: 0;
+            width: 17px;
+            height: 17px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: square;
+            stroke-linejoin: miter;
         }
 
-        .copyright {
-            text-align: center;
+        .docs-link .link-arrow {
+            color: var(--red-on-dark);
+        }
+
+        .creator-credit {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: end;
+            gap: 12px;
+            padding: 9px 10px;
+            border-top: 2px solid var(--red);
+            color: #ffffff;
+            background: var(--navy);
+        }
+
+        .creator-credit span {
+            display: block;
+            color: #c8cfdf;
             font-size: 11px;
-            font-weight: 600;
-            color: var(--text-subtle);
-            letter-spacing: 0.01em;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .creator-credit strong {
+            display: block;
+            margin-top: 2px;
+            font-size: 19px;
+            font-weight: 900;
+            letter-spacing: 0.055em;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .creator-code {
+            color: var(--red-on-dark);
+            font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+        }
+
+        @media (max-width: 350px) {
+            html,
+            body {
+                width: 100vw;
+            }
+
+            .brand-row {
+                grid-template-columns: auto 1fr;
+            }
+
+            .issue-meta {
+                grid-column: 1 / -1;
+                grid-template-columns: auto auto 1fr;
+                align-items: center;
+                justify-items: start;
+                width: 100%;
+                padding: 7px 0 0;
+                border-top: 1px solid var(--rule);
+                border-left: 0;
+                text-align: left;
+            }
+
+            .issue-meta strong {
+                max-width: none;
+            }
+
+            .input-container {
+                grid-template-columns: 1fr;
+            }
+
+            #save {
+                min-height: 40px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+            }
         }
     </style>
 </head>
-
 <body>
-    <div class="container">
-        <!-- Vibrant Header -->
-        <header>
-            <div class="brand-header">
-                <div class="brand-icon">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.54L4.15 11.9 2 12.88 12 18l10-5.12-2.15-.98L12 16.54z"/>
+    <div class="wallet-shell">
+        <header class="wallet-header">
+            <div class="brand-row">
+                <div class="brand-emblem" aria-hidden="true">
+                    <svg viewBox="0 0 40 40">
+                        <circle cx="20" cy="20" r="15"></circle>
+                        <path d="M5 20h30M20 5c5 4 7 9 7 15s-2 11-7 15c-5-4-7-9-7-15s2-11 7-15Z"></path>
+                        <path d="m13 20 5 5 10-11"></path>
                     </svg>
                 </div>
                 <div class="brand-title-area">
-                    <h1>Auto Coursera <span class="version-badge">v1.3</span></h1>
-                    <p>Automate lectures & quiz solver</p>
+                    <h1>Auto <span>Coursera</span></h1>
+                    <p>Course automation wallet</p>
                 </div>
+                <div class="issue-meta">
+                    <span class="version-badge">v6.9</span>
+                    <span>Issued by</span>
+                    <strong>Technical Monish</strong>
+                </div>
+            </div>
+            <div class="route-strip" aria-hidden="true">
+                <span>Course open</span>
+                <span class="route-line"></span>
+                <span>Time reclaimed</span>
             </div>
         </header>
 
-        <!-- Section 1: Course Progression (Skip videos/discussion) -->
-        <div class="card">
-            <div class="card-header">
-                <span class="card-title">
-                    <svg viewBox="0 0 24 24"><path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/></svg>
-                    Course Progression
-                </span>
-            </div>
-
-            <p class="item-description">
-                Marks all eligible video lectures, readings, and discussion prompts in this course as completed.
-            </p>
-
-            <button class="btn btn-skip" id="bypass">
-                <svg viewBox="0 0 24 24">
-                    <path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/>
-                </svg>
-                Skip videos/discussion
-            </button>
-
-            <div class="notice-box">
-                <svg viewBox="0 0 24 24">
-                    <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
-                </svg>
-                <div>
-                    <strong>Notice:</strong> May not work on newer Coursera courses due to platform backend restrictions.
+        <main class="coupon-stack">
+            <section class="ticket ticket-course" aria-labelledby="course-title">
+                <div class="ticket-head">
+                    <h2 id="course-title">Course Progression</h2>
+                    <span class="coupon-code">AC 0069<br>Course coupon</span>
                 </div>
-            </div>
-        </div>
-
-        <!-- Section 2: AI Quiz Solver -->
-        <div class="card">
-            <div class="card-header">
-                <span class="card-title">
-                    <svg viewBox="0 0 24 24"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5z"/></svg>
-                    Quiz Solver
-                </span>
-            </div>
-
-            <p class="item-description">
-                Uses Amazon Bedrock to solve only the currently opened quiz attempt and select the correct answers.
-            </p>
-
-            <button class="btn btn-solve" id="autoQuiz">
-                <svg viewBox="0 0 24 24">
-                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-                </svg>
-                Solve Quiz
-            </button>
-
-            <!-- Auto Quiz Mode Toggle -->
-            <label class="toggle-row" for="quizToggel">
-                <div class="toggle-texts">
-                    <div class="toggle-title">
-                        Auto Quiz Mode
-                        <span class="badge-pill" id="autoBadge">OFF</span>
+                <div class="ticket-body">
+                    <p class="item-description">Mark eligible videos, readings, and discussion prompts as completed on the active course.</p>
+                    <button class="action-button btn btn-skip" id="bypass" type="button">
+                        <span>Skip eligible content</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m4 6 7 6-7 6V6Zm9 0 7 6-7 6V6Z"></path>
+                        </svg>
+                    </button>
+                    <div class="notice-box">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3 2.5 20h19L12 3Z"></path>
+                            <path d="M12 9v5M12 17h.01"></path>
+                        </svg>
+                        <div><strong>Availability note.</strong> Newer Coursera courses may restrict progression automation.</div>
                     </div>
-                    <span class="toggle-desc">Automatically solves quizzes every time any quiz link is opened</span>
-                </div>
-                <div class="toggle-switch">
-                    <input type="checkbox" id="quizToggel">
-                    <span class="slider"></span>
-                </div>
-            </label>
-        </div>
-
-        <!-- Section 3: AI Model & API Configuration -->
-        <div class="card">
-            <div class="card-header">
-                <span class="card-title">
-                    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>
-                    AI Engine Config
-                </span>
-            </div>
-
-            <!-- Model Selection -->
-            <div class="form-group">
-                <div class="form-label-row">
-                    <span class="form-label">Amazon Bedrock Model</span>
-                </div>
-                <p class="item-description">Choose the Bedrock model used to analyze questions and determine correct choices.</p>
-                <div class="select-container">
-                    <select id="modelSelect" class="custom-select">
-                        <option value="us.anthropic.claude-sonnet-4-6">Claude Sonnet 4.6 (Best accuracy)</option>
-                        <option value="us.anthropic.claude-haiku-5-5">Claude Haiku 5.5 (Fast)</option>
-                        <option value="us.amazon.nova-lite-v1:0">Amazon Nova Lite (Value)</option>
-                    </select>
-                    <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-                </div>
-            </div>
-
-            <!-- API Key -->
-            <div class="form-group" style="margin-top: 4px;">
-                <div class="form-label-row">
-                    <span class="form-label">Amazon Bedrock API Key</span>
-                    <a href="https://console.aws.amazon.com/bedrock" target="_blank" rel="noopener noreferrer" class="form-link">Get API Key ↗</a>
-                </div>
-                <p class="item-description">Use a Bedrock API key created in us-east-1. It is stored in Chrome local extension storage; prefer a short-term key when possible.</p>
-                <div class="input-container">
-                    <div class="input-wrapper">
-                        <input type="password" id="key" placeholder="Paste your Bedrock API key & save">
-                        <button type="button" class="toggle-key-btn" id="toggleKeyVisibility" title="Toggle visibility">
-                            <svg id="eyeIcon" viewBox="0 0 24 24">
-                                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
-                            </svg>
-                        </button>
+                    <div class="issuer-line" aria-label="Issued by Technical Monish">
+                        <span>Issuer</span>
+                        <strong>Technical Monish</strong>
+                        <span>Active course only</span>
                     </div>
-                    <button id="save">Save</button>
                 </div>
-                <p id="key-status" class="card-subtitle">Required for auto-solving quizzes.</p>
-            </div>
-        </div>
+            </section>
 
-        <!-- Footer -->
-        <footer>
-            <!-- Documentation and Guide Link -->
-            <a href="https://github.com/ErrorxCode/Auto-coursera#%E2%84%B9%EF%B8%8F-how-to-install" target="_blank" class="docs-link" id="docsLink">
-                <svg viewBox="0 0 24 24">
-                    <path d="M19 2H6c-1.2 0-2 .8-2 2v16c0 1.2.8 2 2 2h13c1.2 0 2-.8 2-2V4c0-1.2-.8-2-2-2zm-1 18H6V4h12v16zm-2-9H8v-2h8v2zm0 4H8v-2h8v2z"/>
+            <section class="ticket ticket-quiz" aria-labelledby="quiz-title">
+                <div class="ticket-head">
+                    <h2 id="quiz-title">Quiz Solver</h2>
+                    <span class="coupon-code">AC 0069<br>AI assist coupon</span>
+                </div>
+                <div class="ticket-body">
+                    <p class="item-description">Ask the selected Amazon Bedrock model to answer the quiz attempt currently open in Coursera.</p>
+                    <button class="action-button btn btn-solve" id="autoQuiz" type="button">
+                        <span>Solve the open quiz</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"></path>
+                            <path d="m18.5 16 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"></path>
+                        </svg>
+                    </button>
+                    <label class="toggle-row" for="quizToggel">
+                        <span class="toggle-texts">
+                            <span class="toggle-title">Auto Quiz Mode <span class="badge-pill" id="autoBadge">Off</span></span>
+                            <span class="toggle-desc">Solve automatically when an eligible quiz attempt opens.</span>
+                        </span>
+                        <span class="toggle-switch">
+                            <input type="checkbox" id="quizToggel" aria-describedby="auto-quiz-description">
+                            <span class="slider" aria-hidden="true"></span>
+                        </span>
+                    </label>
+                    <span class="sr-only" id="auto-quiz-description">Controls automatic quiz solving for newly opened quiz pages.</span>
+                    <div class="issuer-line" aria-label="Issued by Technical Monish">
+                        <span>Issuer</span>
+                        <strong>Technical Monish</strong>
+                        <span>Quiz attempt only</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="ticket ticket-config" aria-labelledby="config-title">
+                <div class="ticket-head">
+                    <h2 id="config-title">Bedrock Credentials</h2>
+                    <span class="coupon-code">Carbon copy<br>us-east-1</span>
+                </div>
+                <div class="ticket-body config-grid">
+                    <p class="item-description">Choose the model, then validate and save a Bedrock API key created in us-east-1.</p>
+                    <div class="form-group">
+                        <div class="form-label-row">
+                            <label class="form-label" for="modelSelect">Amazon Bedrock model</label>
+                            <span class="coupon-code">Model field</span>
+                        </div>
+                        <div class="select-container">
+                            <select id="modelSelect" class="custom-select">
+                                <option value="us.anthropic.claude-sonnet-4-6">Claude Sonnet 4.6 (Best accuracy)</option>
+                                <option value="us.anthropic.claude-haiku-5-5">Claude Haiku 5.5 (Fast)</option>
+                                <option value="us.amazon.nova-lite-v1:0">Amazon Nova Lite (Value)</option>
+                            </select>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5 6 5-6"></path></svg>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="form-label-row">
+                            <label class="form-label" for="key">Amazon Bedrock API key</label>
+                            <a href="https://console.aws.amazon.com/bedrock" target="_blank" rel="noopener noreferrer" class="form-link">Get key</a>
+                        </div>
+                        <div class="input-container">
+                            <div class="input-wrapper">
+                                <input type="password" id="key" autocomplete="off" spellcheck="false" placeholder="Paste key to validate" aria-describedby="key-status">
+                                <button type="button" class="toggle-key-btn" id="toggleKeyVisibility" aria-label="Show or hide API key">
+                                    <svg id="eyeIcon" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <button id="save" type="button">Save</button>
+                        </div>
+                        <p id="key-status" class="card-subtitle" role="status" aria-live="polite">A short-term key is recommended.</p>
+                    </div>
+                    <div class="issuer-line" aria-label="Issued by Technical Monish">
+                        <span>Issuer</span>
+                        <strong>Technical Monish</strong>
+                        <span>Local storage</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="wallet-footer">
+            <a href="https://github.com/TechnicalMonish/AutoCoursera#%E2%84%B9%EF%B8%8F-how-to-install" target="_blank" rel="noopener noreferrer" class="docs-link" id="docsLink">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3V3Z"></path>
+                    <path d="M8 21a3 3 0 0 1 0-6h11M9 7h6M9 11h5"></path>
                 </svg>
-                Read Installation & Usage Guide ↗
+                <span>Installation and usage guide</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17 17 7M9 7h8v8"></path>
+                </svg>
             </a>
-            <p class="copyright">&copy; Auto Coursera &bull; Made by ErrorxCode with ❤️</p>
+            <div class="creator-credit">
+                <div>
+                    <span>Designed, built, and issued by</span>
+                    <strong>Technical Monish</strong>
+                </div>
+                <div class="creator-code">TM / AC-69</div>
+            </div>
         </footer>
     </div>
 
     <script src="model-provider.js"></script>
     <script src="popup.js" defer></script>
 </body>
-
 </html>

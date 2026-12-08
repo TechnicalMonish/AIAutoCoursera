@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T15:18:44Z",
+  "title": "Design System: Auto Coursera v6.9",
+  "extensions": {
+    "colorMeta": {
+      "carrier-navy": {
+        "role": "primary",
+        "displayName": "Carrier Navy",
+        "canonical": "#0d1b3d",
+        "tonalRamp": ["#050915", "#091229", "#0d1b3d", "#26365b", "#506184", "#8490ab", "#bdc4d2", "#f1f3f7"]
+      },
+      "ticket-red": {
+        "role": "primary",
+        "displayName": "Ticket Red",
+        "canonical": "#d7262d",
+        "tonalRamp": ["#3f080c", "#781117", "#a91820", "#d7262d", "#e45d62", "#ed9296", "#f6c7c9", "#fff1f2"]
+      },
+      "coupon-paper": {
+        "role": "neutral",
+        "displayName": "Coupon Paper",
+        "canonical": "#fffefa",
+        "tonalRamp": ["#272622", "#4c4b45", "#74726a", "#9d9a91", "#c6c3b9", "#e3e0d7", "#f4f2ec", "#fffefa"]
+      },
+      "carbon-burgundy": {
+        "role": "secondary",
+        "displayName": "Carbon Burgundy",
+        "canonical": "#593146",
+        "tonalRamp": ["#1c0c14", "#351b29", "#593146", "#7b4f65", "#9e7589", "#c19eaf", "#e0c8d3", "#f8eff3"]
+      },
+      "carbon-paper": {
+        "role": "secondary",
+        "displayName": "Carbon Copy Paper",
+        "canonical": "#f3e8ec",
+        "tonalRamp": ["#291e23", "#4d3c44", "#735e68", "#9a818d", "#bea7b2", "#d9c8d0", "#eadce3", "#f8f1f4"]
+      },
+      "validation-green": {
+        "role": "tertiary",
+        "displayName": "Validation Green",
+        "canonical": "#1f6f50",
+        "tonalRamp": ["#071d15", "#0e3829", "#15543d", "#1f6f50", "#4b8d72", "#7baf98", "#b4d2c4", "#e9f3ee"]
+      },
+      "focus-amber": {
+        "role": "tertiary",
+        "displayName": "Focus Amber",
+        "canonical": "#f7bd24",
+        "tonalRamp": ["#402d00", "#755400", "#a97c00", "#d8a514", "#f7bd24", "#f9d36a", "#fbe8ad", "#fff8e1"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Official Ink",
+        "canonical": "#111a2d",
+        "tonalRamp": ["#070b13", "#111a2d", "#273149", "#48536c", "#707a90", "#9fa7b7", "#cfd3dc", "#f4f5f7"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Wordmark Display",
+        "purpose": "The Auto Coursera wordmark only."
+      },
+      "headline": {
+        "displayName": "Coupon Headline",
+        "purpose": "Major coupon titles and section identity."
+      },
+      "body": {
+        "displayName": "Operational Body",
+        "purpose": "Descriptions and recovery guidance."
+      },
+      "label": {
+        "displayName": "Official Label",
+        "purpose": "Buttons, metadata, state stamps, and form labels."
+      },
+      "data": {
+        "displayName": "Carbon Data",
+        "purpose": "API-key values and compact issuer codes only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "wallet-lift",
+        "value": "0 10px 28px rgba(5, 14, 34, 0.24)",
+        "purpose": "Lift the issuer header from the navy wallet."
+      },
+      {
+        "name": "coupon-lift",
+        "value": "0 7px 18px rgba(4, 13, 32, 0.19)",
+        "purpose": "Separate paper coupons without chromatic glow."
+      },
+      {
+        "name": "control-press",
+        "value": "0 5px 12px rgba(5, 14, 34, 0.24)",
+        "purpose": "Give action coupons a short mechanical response."
+      }
+    ],
+    "motion": [
+      {
+        "name": "mechanical-fast",
+        "value": "160ms ease-out",
+        "purpose": "Hover and press transitions on controls."
+      },
+      {
+        "name": "stamp-impact",
+        "value": "260ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "One-shot validation and saved-state stamps."
+      },
+      {
+        "name": "route-issue",
+        "value": "1.1s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The single authored route-marker moment in the header."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-popup",
+        "value": "350px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Coupon",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The red, full-width action used for course progression.",
+      "html": "<button class=\"ds-action-primary\">SKIP ELIGIBLE CONTENT<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m4 6 7 6-7 6V6Zm9 0 7 6-7 6V6Z\"/></svg></button>",
+      "css": ".ds-action-primary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;width:100%;min-height:45px;padding:10px 13px;border:2px solid #a91820;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));color:#fff;background:#d7262d;box-shadow:0 5px 12px rgba(5,14,34,.24);font:900 15px/1.2 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.075em;text-align:left;transition:transform 160ms ease-out,background-color 160ms ease-out,box-shadow 160ms ease-out}.ds-action-primary svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}.ds-action-primary:hover{background:#a91820;transform:translateY(-1px)}.ds-action-primary:active{transform:translateY(2px);box-shadow:0 2px 5px rgba(5,14,34,.26)}.ds-action-primary:focus-visible{outline:3px solid #f7bd24;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Action Coupon",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "The navy action used for Bedrock-assisted quiz solving.",
+      "html": "<button class=\"ds-action-secondary\">SOLVE THE OPEN QUIZ<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z\"/></svg></button>",
+      "css": ".ds-action-secondary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;width:100%;min-height:45px;padding:10px 13px;border:2px solid #071127;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));color:#fff;background:#0d1b3d;box-shadow:0 5px 12px rgba(5,14,34,.24);font:900 15px/1.2 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.075em;text-align:left;transition:transform 160ms ease-out,background-color 160ms ease-out}.ds-action-secondary svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}.ds-action-secondary:hover{background:#071127;transform:translateY(-1px)}.ds-action-secondary:active{transform:translateY(2px)}.ds-action-secondary:focus-visible{outline:3px solid #f7bd24;outline-offset:3px}"
+    },
+    {
+      "name": "Coupon Container",
+      "kind": "card",
+      "refersTo": "coupon",
+      "description": "The ruled paper surface that contains one complete operational task.",
+      "html": "<section class=\"ds-coupon\"><h2>/// COURSE PROGRESSION</h2><p>Mark eligible course content as completed.</p><div class=\"ds-issuer\">ISSUER <strong>TECHNICAL MONISH</strong></div></section>",
+      "css": ".ds-coupon{position:relative;padding:12px;border:2px solid #071127;color:#111a2d;background:#fffefa;box-shadow:0 7px 18px rgba(4,13,32,.19);font-family:'Barlow Condensed','Arial Narrow',sans-serif}.ds-coupon h2{margin:0 0 9px;padding-bottom:8px;border-bottom:1px solid rgba(13,27,61,.3);color:#0d1b3d;font-size:22px;line-height:.95;letter-spacing:.035em}.ds-coupon p{margin:0;color:#475064;font-size:14px;line-height:1.3}.ds-issuer{margin-top:9px;padding-top:7px;border-top:1px dashed rgba(13,27,61,.3);font-size:11px;letter-spacing:.1em}.ds-issuer strong{margin-left:8px;color:#0d1b3d}"
+    },
+    {
+      "name": "Carbon Credential Field",
+      "kind": "input",
+      "refersTo": "input-carbon",
+      "description": "The square, carbon-bordered data field used for Bedrock credentials.",
+      "html": "<label class=\"ds-field\">AMAZON BEDROCK API KEY<input type=\"password\" placeholder=\"Paste key to validate\"></label>",
+      "css": ".ds-field{display:grid;gap:5px;color:#593146;font:900 12px/1.3 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.1em}.ds-field input{min-height:40px;padding:8px 10px;border:1.5px solid #593146;border-radius:0;color:#0d1b3d;background:#fffefa;font:600 12px/1.35 ui-monospace,'SFMono-Regular',Consolas,monospace}.ds-field input:focus-visible{outline:3px solid #f7bd24;outline-offset:3px}.ds-field input::placeholder{color:#666172;opacity:1}"
+    },
+    {
+      "name": "Validation Stamp",
+      "kind": "chip",
+      "refersTo": "validation-stamp",
+      "description": "The fixed-position confirmation mark for auto mode and saved states.",
+      "html": "<span class=\"ds-validation\">ON</span>",
+      "css": ".ds-validation{display:inline-flex;align-items:center;justify-content:center;min-width:40px;padding:2px 7px;border:1px solid #1f6f50;color:#fff;background:#1f6f50;font:900 11px/1.3 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;transform:rotate(-2deg)}.ds-validation:focus-visible{outline:3px solid #f7bd24;outline-offset:3px}"
+    },
+    {
+      "name": "Issuer Signature",
+      "kind": "custom",
+      "description": "The final Technical Monish ownership signature at the bottom of the wallet.",
+      "html": "<div class=\"ds-signature\"><div><span>DESIGNED, BUILT, AND ISSUED BY</span><strong>TECHNICAL MONISH</strong></div><code>TM / AC-69</code></div>",
+      "css": ".ds-signature{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;padding:9px 10px;border-top:2px solid #d7262d;color:#fff;background:#0d1b3d;font-family:'Barlow Condensed','Arial Narrow',sans-serif}.ds-signature span{display:block;color:#c8cfdf;font-size:11px;font-weight:700;letter-spacing:.12em}.ds-signature strong{display:block;margin-top:2px;font-size:19px;line-height:1;letter-spacing:.055em}.ds-signature code{color:#ff767a;font:800 12px/1.35 ui-monospace,'SFMono-Regular',Consolas,monospace;letter-spacing:.08em}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Course Passport",
+    "overview": "Auto Coursera uses the official clarity and tactile rhythm of a jet-age ticket wallet. Every action is a coupon, every saved state is a validation stamp, and every configuration field belongs to a carbon-copy stub. Flat carrier colors, crisp stock, condensed lettering, ruled fields, perforations, and short mechanical motion replace gradients, glow, glass, and soft productivity cards.",
+    "keyCharacteristics": [
+      "Crisp coupon stock framed by carrier navy.",
+      "Condensed official lettering with strict uppercase labels.",
+      "Jet red for primary action and carbon burgundy for saved data.",
+      "Sharp clipped corners, side notches, hairline rules, and perforation.",
+      "Fixed-position state updates that stamp in without moving surrounding content."
+    ],
+    "rules": [
+      {
+        "name": "The Material Color Rule",
+        "body": "Carbon burgundy belongs to data and credentials; it never becomes a generic decorative accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat Ink Rule",
+        "body": "Colors render as flat ink or patterned stock. Do not introduce blended gradients or chromatic glow.",
+        "section": "colors"
+      },
+      {
+        "name": "The Official Voice Rule",
+        "body": "Use uppercase condensed labels for controls and metadata; preserve sentence case for explanatory copy so the wallet stays readable.",
+        "section": "typography"
+      },
+      {
+        "name": "The Neutral Shadow Rule",
+        "body": "Every shadow derives from navy-black. Red, burgundy, and green never emit blurred light.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do preserve literal action labels such as ‘Skip eligible content’ and ‘Solve the open quiz.’",
+      "Do use ticket rules, clipped corners, and issuer rows to organize dense controls.",
+      "Do keep Technical Monish visible as the issuer without replacing functional headings.",
+      "Do use SVG icons with the same square stroke language.",
+      "Do keep all functional text at 11px or larger and body copy at 12px or larger."
+    ],
+    "donts": [
+      "Don't soften the system into rounded cards, pills, or glass panels.",
+      "Don't use purple-blue-cyan gradients, neon glow, or generic AI imagery.",
+      "Don't use carbon burgundy outside credentials, saved data, and stamp-like states.",
+      "Don't replace SVG icons with emoji or text glyphs.",
+      "Don't rename product functions with decorative travel jargon."
+    ]
+  }
+}

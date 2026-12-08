@@ -1,6 +1,8 @@
+# Auto Coursera v6.9
 
-<p align="center"><a target="_blank" rel="noreferrer noopener"><img width="75%" alt="F**k Neocollab extension" src="/banner.png"></a></p>
-<p align="center">Auto Coursera <strong>Saves your</strong>  precious time that could have been otherwise wasted in completing <strong>Coursera courses</strong></p>
+<p align="center"><a target="_blank" rel="noreferrer noopener"><img width="75%" alt="Auto Coursera extension" src="/banner.png"></a></p>
+<p align="center">Designed and maintained by <strong>Technical Monish</strong>.</p>
+<p align="center">Auto Coursera <strong>saves time</strong> while progressing through eligible <strong>Coursera course content</strong>.</p>
 <br/>
 <p align="center"><a rel="noreferrer noopener" href="https://chromewebstore.google.com/detail/neoexamshield/deojfdehldjjfmcjcfaojgaibalafifc"><img alt="Chrome Web Store" src="https://img.shields.io/badge/Chrome-141e24.svg?&style=for-the-badge&logo=google-chrome&logoColor=white"></a>
 <a rel="noreferrer noopener"><img alt="Opera Add-ons" src="https://img.shields.io/badge/Opera-141e24.svg?&style=for-the-badge&logo=opera&logoColor=white"></a>
@@ -8,7 +10,7 @@
 <a rel="noreferrer noopener"><img alt="Edge Addons" src="https://img.shields.io/badge/Edge-141e24.svg?&style=for-the-badge&logo=microsoft-edge&logoColor=white"></a>
 <a el="noreferrer noopener"><img alt="Thunderbird" src="https://img.shields.io/badge/Thunderbird-141e24.svg?&style=for-the-badge&logo=thunderbird&logoColor=white"></a>
 
-<h2 align="center">Auto Coursera</h2>
+<h2 align="center">Auto Coursera v6.9</h2>
 <br/>
 <p align="center">Complete Coursera courses in just <strong>one click</strong>. Now there is no need to waste your valuable time watching those unnecessary videos and attempting quizzes.</p>
 <br/>    
@@ -60,7 +62,7 @@ Similarly, while on the quiz (opened) you can click 'Solve Quiz' button to autom
 > The extension stores the key in Chrome local extension storage. AWS recommends long-term Bedrock API keys only for exploration and development. Prefer a short-term key when possible, and do not share or commit a key.
 
 ## Support
-This project comprises of lots of energy, brainstorming, coding, testing and time. If this project has helped you in any way, please consider giving it a ⭐ to show your support and help it grow! Also, *watch* the repo to notify about updates.
+Auto Coursera v6.9 is designed and maintained by **Technical Monish**. If the project helps you, consider starring the repository and watching it for updates.
 
 [![Readme Quotes](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=dracula)](https://github.com/piyushsuthar/github-readme-quotes)
 

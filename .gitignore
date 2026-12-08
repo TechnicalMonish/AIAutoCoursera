@@ -1,0 +1,6 @@
+# Local Impeccable decision and render artifacts
+.impeccable/decisions/
+.impeccable/previews/
+.impeccable/questions/
+.impeccable/references/
+.impeccable/review/*.png
