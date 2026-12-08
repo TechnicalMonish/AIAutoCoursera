@@ -25,27 +25,22 @@
 - **Bypass lectures** - Mark all the video lectures as done (May not work on new courses)
 - **Bypass discussions** - Mark all discussions as done. 
 - **Bypass readings** - Mark all the reading material as done.
-- **Auto Quiz** - Automatically attempt quiz (Using Gemini)
-- **AI Answers** - Solve all the quiz questions using AI
-- **Gemini support** - Uses Gemini models to solve quiz.
-- **Custom API key** - Allows to use your own gemini API key
+- **Auto Quiz** - Automatically attempt quiz questions using Amazon Bedrock
+- **AI Answers** - Solve quiz questions with a selected Bedrock model
+- **Amazon Bedrock support** - Uses the Bedrock Converse API in `us-east-1`
+- **Custom API key** - Uses your own Amazon Bedrock API key
 
-
-<a href="https://github.com/ErrorxCode/Auto-coursera/releases/download/1.3/AutoCoursera-v1.3.zip"><img alt="Download extensions" height=40 src="https://github.com/ErrorxCode/FkNeo/blob/main/button.png"></a>
-
-![Github All Releases](https://img.shields.io/github/downloads/ErrorxCode/Auto-coursera/total?label=Downloads&logo=download)
 
 ## ℹ️ How to install?
-1. Firstly, download and extract the extension zip from the latest release (or the above button)
-2. Goto `chrome://extensions`, enable *Developer mode* from the top right.
-3. Click on the *Load unpacked* button and select the extracted extension folder.
-4. The extension is now installed. Now completing Coursera course is a cup of tea :)
+1. Clone or download this repository.
+2. Open `chrome://extensions` and enable **Developer mode**.
+3. Click **Load unpacked** and select this repository folder.
+4. Open the extension popup, choose a Bedrock model, and save an API key created in `us-east-1`.
 
 
 > [!NOTE]
-> The Auto Quiz/AI answers require you to enter Gemini API key. Get a key by clicking [here](https://aistudio.google.com/apikey)
+> The quiz solver supports Claude Sonnet 4.6, Claude Haiku 5.5, and Amazon Nova Lite through the Amazon Bedrock Converse API.
 
-<img width="427" height="754" alt="image" src="https://github.com/user-attachments/assets/968f18b0-f767-4213-96c2-3608cae2cac1" />
 
 
 ## 🧑‍💻 Usage
@@ -54,15 +49,15 @@ When on the course page, where all the modules are shown in the left sidebar. Cl
 Similarly, while on the quiz (opened) you can click 'Solve Quiz' button to automatically select the correct option. NOTE, this only works only and only on single choice questions (MCQ)
 
 
-## 🔑 Getting API key
-Getting a gemini API key is as simple as cooking a Maggi!
-1. First of all, go to [this](https://aistudio.google.com/apikey) page.
-2. Click on Create API key button
-3. Select any project (or Generative language client)
-> ![image](https://github.com/user-attachments/assets/8c2a918a-7d7e-4103-87e8-e3ffcc1b8516)
+## 🔑 Getting an Amazon Bedrock API key
+1. Open the [Amazon Bedrock console](https://console.aws.amazon.com/bedrock) and select the **US East (N. Virginia) — us-east-1** Region.
+2. Select **API keys** in the left navigation.
+3. Generate a short-term key, or a long-term key for development.
+4. Copy the key. AWS displays it only once.
+5. Paste the key into the extension and click **Save**. Saving also tests the selected model.
 
-5. Copy the created API key
-6. Paste the key in extention's UI key field and click save
+> [!WARNING]
+> The extension stores the key in Chrome local extension storage. AWS recommends long-term Bedrock API keys only for exploration and development. Prefer a short-term key when possible, and do not share or commit a key.
 
 ## Support
 This project comprises of lots of energy, brainstorming, coding, testing and time. If this project has helped you in any way, please consider giving it a ⭐ to show your support and help it grow! Also, *watch* the repo to notify about updates.
