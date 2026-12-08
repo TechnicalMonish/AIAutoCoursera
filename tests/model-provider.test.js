@@ -20,7 +20,7 @@ function mockResponse(payload, { status = 200, statusText = "OK" } = {}) {
     };
 }
 
-test("solveQuizQuestions sends a valid Bedrock Converse request", async () => {
+test("solveQuizQuestions sends a valid Nova Premier Converse request", async () => {
     let capturedUrl;
     let capturedOptions;
 
@@ -52,7 +52,7 @@ test("solveQuizQuestions sends a valid Bedrock Converse request", async () => {
         ],
         {
             apiKey: "test-bedrock-key",
-            modelId: "us.anthropic.claude-sonnet-4-6"
+            modelId: "us.amazon.nova-premier-v1:0"
         }
     );
 
@@ -64,7 +64,7 @@ test("solveQuizQuestions sends a valid Bedrock Converse request", async () => {
     ]);
     assert.equal(
         capturedUrl,
-        "https://bedrock-runtime.us-east-1.amazonaws.com/model/us.anthropic.claude-sonnet-4-6/converse"
+        "https://bedrock-runtime.us-east-1.amazonaws.com/model/us.amazon.nova-premier-v1%3A0/converse"
     );
     assert.equal(capturedOptions.method, "POST");
     assert.equal(capturedOptions.headers.Authorization, "Bearer test-bedrock-key");
@@ -77,7 +77,7 @@ test("solveQuizQuestions sends a valid Bedrock Converse request", async () => {
     assert.match(body.messages[0].content[0].text, /What is 2 \+ 2\?/);
 });
 
-test("testApiKey encodes model IDs and limits output tokens", async () => {
+test("testApiKey supports Nova 2 Lite and limits output tokens", async () => {
     let capturedUrl;
     let capturedBody;
 
@@ -97,27 +97,27 @@ test("testApiKey encodes model IDs and limits output tokens", async () => {
 
     const result = await ModelProvider.testApiKey(
         "test-bedrock-key",
-        "us.amazon.nova-lite-v1:0"
+        "us.amazon.nova-2-lite-v1:0"
     );
 
     assert.equal(
         capturedUrl,
-        "https://bedrock-runtime.us-east-1.amazonaws.com/model/us.amazon.nova-lite-v1%3A0/converse"
+        "https://bedrock-runtime.us-east-1.amazonaws.com/model/us.amazon.nova-2-lite-v1%3A0/converse"
     );
     assert.equal(capturedBody.inferenceConfig.maxTokens, 16);
     assert.deepEqual(result, {
         success: true,
-        modelId: "us.amazon.nova-lite-v1:0",
-        modelName: "Amazon Nova Lite",
+        modelId: "us.amazon.nova-2-lite-v1:0",
+        modelName: "Amazon Nova 2 Lite",
         output: "READY"
     });
 });
 
-test("legacy Gemini model IDs migrate to the Bedrock default", async () => {
-    let capturedUrl;
+test("unsupported third-party and legacy models migrate to Nova Premier", async () => {
+    const capturedUrls = [];
 
     global.fetch = async (url) => {
-        capturedUrl = url;
+        capturedUrls.push(url);
         return mockResponse({
             output: {
                 message: {
@@ -129,17 +129,23 @@ test("legacy Gemini model IDs migrate to the Bedrock default", async () => {
         });
     };
 
-    const result = await ModelProvider.testApiKey(
-        "test-bedrock-key",
-        "gemini-3.8-flash"
-    );
+    for (const unsupportedId of [
+        "gemini-3.8-flash",
+        "us.anthropic.claude-sonnet-4-6",
+        "meta.llama3-70b-instruct-v1:0"
+    ]) {
+        const result = await ModelProvider.testApiKey(
+            "test-bedrock-key",
+            unsupportedId
+        );
 
-    assert.equal(
-        capturedUrl,
-        "https://bedrock-runtime.us-east-1.amazonaws.com/model/us.anthropic.claude-sonnet-4-6/converse"
-    );
-    assert.equal(result.modelId, "us.anthropic.claude-sonnet-4-6");
-    assert.equal(result.modelName, "Claude Sonnet 4.6");
+        assert.equal(result.modelId, "us.amazon.nova-premier-v1:0");
+        assert.equal(result.modelName, "Amazon Nova Premier");
+    }
+
+    assert.deepEqual(capturedUrls, Array(3).fill(
+        "https://bedrock-runtime.us-east-1.amazonaws.com/model/us.amazon.nova-premier-v1%3A0/converse"
+    ));
 });
 
 test("invokeBedrock reports authentication and permission failures", async () => {

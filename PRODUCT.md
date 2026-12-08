@@ -31,6 +31,7 @@ The popup is opened briefly over an active Coursera course or quiz page. Users m
 - Chrome Extension Manifest V3.
 - The popup must preserve course progression, manual quiz solving, auto-quiz mode, Bedrock model selection, API-key visibility, API-key validation, and saved settings.
 - Amazon Bedrock calls use the `us-east-1` Converse endpoint.
+- Model selection is restricted to AWS-owned Amazon Nova models: Nova Premier, Nova Pro, and Nova 2 Lite.
 - The UI must remain usable within a narrow extension popup and must not depend on a remote frontend framework.
 - The current release version requested by the owner is `6.9`.
 - Existing Coursera automation behavior is outside the visual redesign scope.

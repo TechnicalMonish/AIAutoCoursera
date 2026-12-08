@@ -41,7 +41,7 @@
 
 
 > [!NOTE]
-> The quiz solver supports Claude Sonnet 4.6, Claude Haiku 5.5, and Amazon Nova Lite through the Amazon Bedrock Converse API.
+> The quiz solver uses only AWS-owned Amazon Nova models through the Bedrock Converse API: Nova Premier, Nova Pro, and Nova 2 Lite.
 
 
 

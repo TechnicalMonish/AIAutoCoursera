@@ -13,25 +13,25 @@
 
     const MODELS = Object.freeze([
         Object.freeze({
-            id: "us.anthropic.claude-sonnet-4-6",
-            name: "Claude Sonnet 4.6",
-            tag: "Best accuracy",
+            id: "us.amazon.nova-premier-v1:0",
+            name: "Amazon Nova Premier",
+            tag: "Highest quality",
             badge: "Recommended",
-            description: "Strong reasoning for complex quiz questions."
+            description: "Amazon's most capable Nova model for complex questions."
         }),
         Object.freeze({
-            id: "us.anthropic.claude-haiku-5-5",
-            name: "Claude Haiku 5.5",
-            tag: "Fast",
-            badge: "Lower cost",
-            description: "Fast responses with lower token costs."
+            id: "us.amazon.nova-pro-v1:0",
+            name: "Amazon Nova Pro",
+            tag: "Balanced",
+            badge: "Accuracy + speed",
+            description: "Strong accuracy, speed, and cost balance for general quizzes."
         }),
         Object.freeze({
-            id: "us.amazon.nova-lite-v1:0",
-            name: "Amazon Nova Lite",
-            tag: "Value",
-            badge: "AWS model",
-            description: "Lower-cost Amazon model with no Anthropic access form."
+            id: "us.amazon.nova-2-lite-v1:0",
+            name: "Amazon Nova 2 Lite",
+            tag: "Latest value",
+            badge: "Nova 2",
+            description: "Amazon's latest cost-efficient Nova model with optional reasoning."
         })
     ]);
 
@@ -39,21 +39,14 @@
 
     function normalizeModelId(modelId) {
         const resolvedId = typeof modelId === "string" ? modelId.trim() : "";
-        if (!resolvedId || /^gemini-/i.test(resolvedId)) {
-            return DEFAULT_MODEL_ID;
-        }
-        return resolvedId;
+        return MODELS.some((model) => model.id === resolvedId)
+            ? resolvedId
+            : DEFAULT_MODEL_ID;
     }
 
     function getModelById(modelId) {
         const resolvedId = normalizeModelId(modelId);
-        return MODELS.find((model) => model.id === resolvedId) || {
-            id: resolvedId,
-            name: resolvedId,
-            tag: "Custom",
-            badge: "Custom model",
-            description: "Custom Amazon Bedrock model or inference profile."
-        };
+        return MODELS.find((model) => model.id === resolvedId) || MODELS[0];
     }
 
     function buildQuizPrompt(questions) {
